@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                                http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="insert-data" author="nuray">
+        <insert tableName="t_docker">
+            <column name="name" value="dockerfile"></column>
+            <column name="description" value="docker-compose"></column>
+        </insert>
+        <insert tableName="t_docker">
+            <column name="name" value="unit test"></column>
+            <column name="description" value="mockito"></column>
+        </insert>
+        <insert tableName="t_docker">
+            <column name="name" value="microservices"></column>
+            <column name="description" value="open feign client"></column>
+        </insert>
+    </changeSet>
+
+
+</databaseChangeLog>

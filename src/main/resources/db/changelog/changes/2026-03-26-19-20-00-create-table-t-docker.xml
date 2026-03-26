@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                                http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="create-table-t-docker" author="marat">
+        <createTable tableName="t_docker">
+            <column name="id" autoIncrement="true" type="int">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="varchar">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="description" type="varchar">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-table-t-unit-test" author="aidyn">
+
+        <createTable tableName="t_unit_test">
+
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="name" type="varchar">
+            </column>
+
+        </createTable>
+
+    </changeSet>
+
+    <changeSet id="create-table-t-docker-unit-test" author="vlad">
+        <createTable tableName="t_docker_unit_test">
+            <column name="docker_id" type="bigint"></column>
+            <column name="unit_test_id" type="bigint"></column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-table-t-docker-unit-test-foreign-key-docker-id" author="vlad">
+        <addForeignKeyConstraint baseTableName="t_docker_unit_test"
+                                 baseColumnNames="docker_id"
+                                 constraintName="fk_docker_id"
+                                 onDelete="CASCADE"
+                                 onUpdate="RESTRICT"
+                                 referencedTableName="t_docker"
+                                 referencedColumnNames="id"
+                                 validate="true"/>
+    </changeSet>
+
+    <changeSet id="create-table-t-docker-unit-test-foreign-key-unit-test-id" author="vlad">
+        <addForeignKeyConstraint baseTableName="t_docker_unit_test"
+                                 baseColumnNames="unit_test_id"
+                                 constraintName="fk_unit_test_id"
+                                 onDelete="CASCADE"
+                                 onUpdate="RESTRICT"
+                                 referencedTableName="t_unit_test"
+                                 referencedColumnNames="id"
+                                 validate="true"/>
+    </changeSet>
+
+</databaseChangeLog>

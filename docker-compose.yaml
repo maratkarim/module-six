@@ -1,0 +1,26 @@
+version: '3.1'
+
+services:
+  my-backend-docker-service:
+    image: 'maratkarim/docker-backend'
+    container_name: 'docker-backend-service'
+    depends_on:
+      - my-database-docker-service
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://my-database-docker-service:5432/postgres
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_JPA_SHOW_SQL=true
+    ports:
+      - 8888:8090
+
+  my-database-docker-service:
+    image: 'postgres'
+    container_name: 'db-docker-service'
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    ports:
+      - 2345:5432

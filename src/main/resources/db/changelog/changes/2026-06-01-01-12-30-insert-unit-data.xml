@@ -1,0 +1,21 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                                http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+
+        <changeSet id="insert-unit-test" author="nuray">
+            <insert tableName="t_unit_test">
+                <column name="name" value="test"/>
+            </insert>
+        </changeSet>
+
+        <changeSet id="insert-data-many-to-many" author="nuray">
+        <insert tableName="t_docker_unit_test">
+            <column name="docker_id" value="1"/>
+            <column name="unit_test_id" value="1"/>
+        </insert>
+        </changeSet>
+
+</databaseChangeLog>
